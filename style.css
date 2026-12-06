@@ -1,0 +1,53 @@
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+}
+.logo {
+    width: 700px;
+    max-width: 90vw;
+    height: auto;
+}
+
+#enter-button {
+    position: relative;
+    display: block;
+    width: 300px;
+}
+#enter-button img {
+    width: 300px;
+    height: auto;
+    display:block;
+}
+
+#button-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.2 ease;
+}
+
+#enter-button:hover #button-hover {
+   opacity: 1;
+}
+
+#enter-button:hover #button-normal {
+    opacity: 0;
+}
+
+body {
+    margin: 0;
+    background-color: #5426A8;
+    background-image: url("images/loop-full-background.png");
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+}
+#extra {
+    min-height: 400vh;
+}
