@@ -118,6 +118,14 @@ backdrop-filter: blur(20px) saturate(180%);
     left: 0;
     touch-action: none;
 }
+.desktop-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+.desktop-icon span {
+    font-size: 13px;
+}
 .desktop-icon:hover {
     background: rgba(255, 255, 255, 0.15);
 }

@@ -1,20 +1,3 @@
-let isDragging = false;
-const NotesIcon = document.getElementById("notes-icon")
-NotesIcon.addEventListener("click", function() {
-    NotesIcon.classList.toggle("selected");
-});
-NotesIcon.addEventListener("mousedown", function() {
-    console.log("mouse clicked!!");
-    isDragging = true;
-});
-document.addEventListener("mousemove", function() {
-    console.log("Mouse is moving over Notes!");
-});
-NotesIcon.addEventListener("mouseup", function() {
-    console.log("Mouse released!");
-    isDragging = false;
-});
-
 const timeElement = document.getElementById("time");
 const dateElement = document.getElementById("date");
 function updateClock() {
@@ -48,3 +31,73 @@ catch (error) {
 }
 
 updateBattery();
+
+const dockIcons = document.querySelectorAll(".app-icon");
+let activeIcon = null;
+let dragPreview = null;
+
+dockIcons.forEach(icon => {
+    icon.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    
+    activeIcon = icon;
+        dragPreview = icon.cloneNode(true);
+
+        dragPreview.style.position = "fixed";
+        dragPreview.style.left = event.clientX + "px";
+        dragPreview.style.top = event.clientY + "px";
+        dragPreview.style.transform = "translate(-50%, -50%)";
+        dragPreview.style.pointerEvents = "none";
+        dragPreview.style.zIndex = "10000";
+        dragPreview.style.opacity = "0.85";
+        dragPreview.style.width = "44px";
+        dragPreview.style.height = "32px";
+        dragPreview.style.padding = "6px";
+        const previewImage = dragPreview.querySelector("img");
+
+        if (previewImage) {
+            previewImage.style.width = "32px";
+            previewImage.style.height = "32px";
+            previewImage.style.objectFit = "contain";
+        }
+
+        document.body.appendChild(dragPreview);
+    });
+});
+
+document.addEventListener('pointermove', (event) => {
+    if (!dragPreview) return;
+    dragPreview.style.left = event.clientX + "px";
+    dragPreview.style.top = event.clientY + "px";
+});
+
+document.addEventListener('pointerup', (event) => {
+    if (!dragPreview) return;
+    const dropTarget = document.elementFromPoint(
+        event.clientX, event.clientY
+    );
+    if (dropTarget?.closest("#desktop")) {
+         const shortcut = document.createElement("div");
+         shortcut.className = "desktop-icon";
+         shortcut.dataset.app = activeIcon.dataset.app
+         const image = activeIcon.querySelector("img").cloneNode();
+         const label = document.createElement("span");
+
+         label.textContent = activeIcon.title;
+         shortcut.appendChild(image);
+         shortcut.appendChild(label);
+
+         const desktop = document.getElementById("desktop");
+         const desktopRect = desktop.getBoundingClientRect();
+
+         shortcut.style.left =
+    (event.clientX - desktopRect.left - 40) + "px";
+
+shortcut.style.top =
+    (event.clientY - desktopRect.top - 40) + "px";
+    desktop.appendChild(shortcut); 
+    }
+    dragPreview.remove();
+    dragPreview = null;
+    activeIcon = null;
+});
