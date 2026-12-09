@@ -32,13 +32,13 @@ catch (error) {
 
 updateBattery();
 
-const dockIcons = document.querySelectorAll(".app-icon");
+const navigationBar = document.getElementById("navigation-bar");
 let activeIcon = null;
 let dragPreview = null;
 
-dockIcons.forEach(icon => {
-    icon.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
+document.getElementById("desktop").addEventListener('pointerdown', (event) => {
+    const icon = event.target.closest(".app-icon");
+    if (!icon) return;
     
     activeIcon = icon;
         dragPreview = icon.cloneNode(true);
@@ -63,7 +63,6 @@ dockIcons.forEach(icon => {
 
         document.body.appendChild(dragPreview);
     });
-});
 
 document.addEventListener('pointermove', (event) => {
     if (!dragPreview) return;
@@ -73,29 +72,49 @@ document.addEventListener('pointermove', (event) => {
 
 document.addEventListener('pointerup', (event) => {
     if (!dragPreview) return;
-    const dropTarget = document.elementFromPoint(
-        event.clientX, event.clientY
-    );
+
+    const desktop = document.getElementById("desktop");
+    const appId = activeIcon.dataset.app;
+
+    const dropTarget = document.elementFromPoint(event.clientX, event.clientY);
+
+    const desktopRect = desktop.getBoundingClientRect();
+
+         const newLeft = event.clientX - desktopRect.left - 40;
+         const newTop = event.clientY - desktopRect.top - 40;
+
     if (dropTarget?.closest("#desktop")) {
-         const shortcut = document.createElement("div");
-         shortcut.className = "desktop-icon";
-         shortcut.dataset.app = activeIcon.dataset.app
-         const image = activeIcon.querySelector("img").cloneNode();
-         const label = document.createElement("span");
 
-         label.textContent = activeIcon.title;
-         shortcut.appendChild(image);
-         shortcut.appendChild(label);
+        if (activeIcon.classList.contains("desktop-icon")) {
 
-         const desktop = document.getElementById("desktop");
-         const desktopRect = desktop.getBoundingClientRect();
+            activeIcon.style.left = newLeft + "px";
+            activeIcon.style.top = newTop + "px";
 
-         shortcut.style.left =
-    (event.clientX - desktopRect.left - 40) + "px";
+        }
 
-shortcut.style.top =
-    (event.clientY - desktopRect.top - 40) + "px";
-    desktop.appendChild(shortcut); 
+          else {
+            const shortcut = document.createElement("div");
+
+            shortcut.className = "desktop-icon";
+            shortcut.dataset.app = appId;
+
+            const image = activeIcon.querySelector("img").cloneNode();
+            const label = document.createElement("span");
+            label.textContent = activeIcon.title;
+
+            shortcut.appendChild(image);
+            shortcut.appendChild(label);
+
+            const existingShortcut = desktop.querySelector(`.desktop-icon[data-app="${appId}"]`);
+            if (existingShortcut) {
+            existingShortcut.remove()
+         }
+
+         shortcut.style.left = newLeft + "px";
+         shortcut.style.top = newTop + "px";
+
+         desktop.appendChild(shortcut);
+        }
     }
     dragPreview.remove();
     dragPreview = null;
