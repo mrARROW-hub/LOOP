@@ -37,7 +37,7 @@ let activeIcon = null;
 let dragPreview = null;
 
 document.getElementById("desktop").addEventListener('pointerdown', (event) => {
-    const icon = event.target.closest(".app-icon");
+    const icon = event.target.closest(".app-icon, .desktop-icon");
     if (!icon) return;
     
     activeIcon = icon;
@@ -119,4 +119,16 @@ document.addEventListener('pointerup', (event) => {
     dragPreview.remove();
     dragPreview = null;
     activeIcon = null;
+});
+
+const desktop = document.getElementById("desktop");
+const contextmenu = document.getElementById("desktop-context-menu");
+desktop.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+
+    const rect = desktop.getBoundingClientRect();
+
+    contextmenu.style.left = (event.clientX - rect.left) + "px";
+    contextmenu.style.top = (event.clientY - rect.top) + "px";
+    contextmenu.style.display = "flex";
 });
