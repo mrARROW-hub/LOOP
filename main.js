@@ -131,4 +131,21 @@ desktop.addEventListener('contextmenu', (event) => {
     contextmenu.style.left = (event.clientX - rect.left) + "px";
     contextmenu.style.top = (event.clientY - rect.top) + "px";
     contextmenu.style.display = "flex";
+
+    document.addEventListener("click", (event) => {
+    if (!contextmenu.contains(event.target)) {
+        contextmenu.style.display = "none";
+    }
 });
+contextmenu.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+
+    if (!button) return;
+    const action = button.dataset.action;
+
+    if (action === "refresh") {
+        location.reload();
+    }
+})
+});
+
