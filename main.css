@@ -13,6 +13,7 @@ body {
     left: 0;
     width: 100%;
     height: 32px;
+    z-index: 50;
 
     display: flex;
     align-items: center;
@@ -45,6 +46,8 @@ body {
 }
 #navigation-bar {
     position: absolute;
+    overflow: visible;
+    z-index: 100;
     bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
@@ -58,8 +61,8 @@ body {
 
    background: rgba(35, 20, 60, 0.25);
 
-backdrop-filter: blur(20px) saturate(180%);
--webkit-backdrop-filter: blur(20px) saturate(180%);
+   backdrop-filter: blur(20px) saturate(180%);
+   -webkit-backdrop-filter: blur(20px) saturate(180%);
 
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 18px;
@@ -68,14 +71,28 @@ backdrop-filter: blur(20px) saturate(180%);
         0 0 25px rgba(167, 123, 255, 0.12);
 }
 #home-button {
-    background: #A77BFF;
-    color: #ffffff;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
+    width: 68px;
+    height: 68px;
+
+    padding: 0px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: #000;
     cursor: pointer;
+    transform: translateY(-22px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 10;
+}
+#home-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
 }
 #navigation-bar .app-icon {
     background: transparent;
@@ -175,4 +192,41 @@ cursor: pointer;
 
 #desktop-context-menu button:hover {
     background: rgba(65, 15, 80, 0.55);
+}
+
+#window-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.app-window {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: #1e1e2e;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    pointer-events: auto;
+}
+.window-titlebar button {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: #ff5f57;
+
+    color: transparent;
+    cursor: pointer;
+}
+.window-content {
+    padding: 20px;
+    color: white;
 }

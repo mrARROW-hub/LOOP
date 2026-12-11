@@ -209,4 +209,37 @@ desktop.appendChild(folder);
     }    
 });
 
+function createWindow(title, content) {
+    const windowLayer = document.getElementById("window-layer");
+
+    const appWindow = document.createElement("div");
+    appWindow.className = "app-window";
+
+    const titleBar = document.createElement("div");
+    titleBar.className ="window-titleBar";
+
+    const titleText = document.createElement("span");
+    titleText.textContent = title;
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "🔴";
+
+    const windowContent = document.createElement("div");
+    windowContent.className = "window-content";
+    windowContent.textContent = content;
+
+    closeButton.addEventListener("click", () => {
+        appWindow.remove();
+    });
+
+    titleBar.append(titleText, closeButton);
+    appWindow.append(titleBar, windowContent);
+
+    windowLayer.appendChild(appWindow);
+}
+
+document.getElementById("notes-icon").addEventListener("dblclick", () => {
+    createWindow("Notepad", "welcome to LOOP notepad!!");
+});
+
 
