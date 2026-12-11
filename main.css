@@ -99,6 +99,10 @@ backdrop-filter: blur(20px) saturate(180%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
+  --grid-width: 100px;
+  --grid-height: 110px;
+  --desktop-top-space: 45px;
 }
 
 #desktop img {
@@ -120,7 +124,7 @@ backdrop-filter: blur(20px) saturate(180%);
     transition: background 0.2s ease;
 
     position: absolute;
-    top: 0;
+    top: 45px;
     left: 0;
     touch-action: none;
 }

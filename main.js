@@ -80,10 +80,32 @@ document.addEventListener('pointerup', (event) => {
 
     const desktopRect = desktop.getBoundingClientRect();
 
-         const newLeft = event.clientX - desktopRect.left - 40;
-         const newTop = event.clientY - desktopRect.top - 40;
+    const gridWidth = 100;
+    const gridHeight = 110;
+    const topSpace = 45;
 
-    if (dropTarget?.closest("#desktop")) {
+    const rawLeft = event.clientX - desktopRect.left - 40;
+    const rawTop = event.clientY - desktopRect.top - 40;
+
+    const newLeft = Math.max(
+        10,
+        Math.round((rawLeft - 10)/ gridWidth) * gridWidth + 10
+    );
+
+    const newTop = Math.max(
+    topSpace,
+    Math.round((rawTop - topSpace) / gridHeight) * gridHeight + topSpace
+    );
+
+    const occupied = [...desktop.querySelectorAll(".desktop-icon")].some((item) => {
+        if (item === activeIcon) return false;
+        const itemLeft = parseFloat(item.style.left);
+        const itemTop = parseFloat(item.style.top);
+
+        return itemLeft === newLeft && itemTop === newTop;
+    });
+
+    if (dropTarget?.closest("#desktop") && !occupied) {
 
         if (activeIcon.classList.contains("desktop-icon")) {
 
@@ -131,12 +153,8 @@ desktop.addEventListener('contextmenu', (event) => {
     contextmenu.style.left = (event.clientX - rect.left) + "px";
     contextmenu.style.top = (event.clientY - rect.top) + "px";
     contextmenu.style.display = "flex";
-
-    document.addEventListener("click", (event) => {
-    if (!contextmenu.contains(event.target)) {
-        contextmenu.style.display = "none";
-    }
 });
+
 contextmenu.addEventListener("click", (event) => {
     const button = event.target.closest("button");
 
@@ -146,6 +164,49 @@ contextmenu.addEventListener("click", (event) => {
     if (action === "refresh") {
         location.reload();
     }
-})
+
+    else if (action === "new") {
+    const folderName = prompt("enter folder name:");
+    if (!folderName || !folderName.trim()) return;
+
+    const folder = document.createElement("div");
+    folder.className = "desktop-icon";
+    folder.dataset.type = "folder";
+    folder.dataset.folderName = folderName.trim();
+
+    const icon = document.createElement("span");
+    icon.textContent = "📁";
+    
+    const label = document.createElement("span");
+    label.textContent = folderName.trim();
+
+    folder.appendChild(icon);
+    folder.appendChild(label);
+
+    const existingItems = [...desktop.querySelectorAll(".desktop-icon")];
+
+let folderLeft = 10;
+let folderTop = 45;
+
+while (existingItems.some((item) => {
+    const itemLeft = parseFloat(item.style.left);
+    const itemTop = parseFloat(item.style.top);
+
+    return itemLeft === folderLeft && itemTop === folderTop;
+})) {
+    folderLeft += 100;
+
+    if (folderLeft + 80 > desktop.clientWidth) {
+        folderLeft = 10;
+        folderTop += 110;
+    }
+}
+
+folder.style.left = folderLeft + "px";
+folder.style.top = folderTop + "px";
+
+desktop.appendChild(folder);
+    }    
 });
+
 
