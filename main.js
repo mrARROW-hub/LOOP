@@ -238,7 +238,10 @@ function createWindow(title, content) {
     windowLayer.appendChild(appWindow);
 }
 
-document.getElementById("notes-icon").addEventListener("dblclick", () => {
+document.querySelector("desktop").addEventListener("dblclick", (event) => {
+    const notepad = event.target.closest('[data-app="notepad"]');
+    if(!notepad) return;
+    console.log("you pressed it dummy");
     createWindow("Notepad", "welcome to LOOP notepad!!");
 });
 
