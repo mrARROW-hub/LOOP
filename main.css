@@ -210,9 +210,10 @@ cursor: pointer;
     height: 400px;
     background: #1e1e2e;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
     overflow: hidden;
     pointer-events: auto;
+    display: flex;
+    flex-direction: column;
 }
 .window-titlebar button {
     width: 14px;
@@ -227,6 +228,27 @@ cursor: pointer;
     cursor: pointer;
 }
 .window-content {
-    padding: 20px;
-    color: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.notepad-area {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+
+    padding: 15px;
+    border: none;
+    outline: none;
+    resize: none;
+
+    background: #ffffff;
+    color: #222222;
+
+    font-family: "Consolas", monospace;
+    font-size: 15px;
+    line-height: 1.6;
 }

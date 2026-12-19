@@ -209,6 +209,13 @@ desktop.appendChild(folder);
     }    
 });
 
+document.addEventListener("click", (event) => {
+    const contextMenu = document.getElementById("desktop-context-menu");
+
+    if (!contextMenu.contains(event.target)) {
+        contextMenu.style.display = "none";
+    }
+});
 function createWindow(title, content) {
     const windowLayer = document.getElementById("window-layer");
 
@@ -226,7 +233,11 @@ function createWindow(title, content) {
 
     const windowContent = document.createElement("div");
     windowContent.className = "window-content";
-    windowContent.textContent = content;
+    
+    const textArea = document.createElement("textarea");
+    textArea.className = "notepad-area";
+    textArea.placeholder = "What are you thinkin?....."
+    windowContent.appendChild(textArea);
 
     closeButton.addEventListener("click", () => {
         appWindow.remove();
@@ -238,11 +249,10 @@ function createWindow(title, content) {
     windowLayer.appendChild(appWindow);
 }
 
-document.querySelector("desktop").addEventListener("dblclick", (event) => {
+document.getElementById("desktop").addEventListener("dblclick", (event) => {
     const notepad = event.target.closest('[data-app="notepad"]');
     if(!notepad) return;
     console.log("you pressed it dummy");
     createWindow("Notepad", "welcome to LOOP notepad!!");
-});
 
-
+    });
