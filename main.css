@@ -209,7 +209,7 @@ cursor: pointer;
     width: 600px;
     height: 400px;
     background: #1e1e2e;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
     overflow: hidden;
     pointer-events: auto;
     display: flex;
@@ -251,4 +251,42 @@ cursor: pointer;
     font-family: "Consolas", monospace;
     font-size: 15px;
     line-height: 1.6;
+}
+.notepad {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 35px 45px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+.notepad-timestamp {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #99999999;
+    margin-bottom: 18px;
+}
+.notepad-headline {
+    border: none;
+    outline: none;background: transparent;
+    font-size: 30px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.notepad-body {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
 }

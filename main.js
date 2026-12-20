@@ -233,11 +233,30 @@ function createWindow(title, content) {
 
     const windowContent = document.createElement("div");
     windowContent.className = "window-content";
-    
-    const textArea = document.createElement("textarea");
-    textArea.className = "notepad-area";
-    textArea.placeholder = "What are you thinkin?....."
-    windowContent.appendChild(textArea);
+
+    const notepad = document.createElement("div");
+    notepad.className = "notepad";
+
+    const timestamp = document.createElement("div");
+    timestamp.className = "notepad-timestamp";
+    timestamp.textContent = new Date().toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+});
+
+    const headline = document.createElement("input");
+    headline.className = "notepad-headline";
+    headline.placeholder = "Headline!!";
+
+    const body = document.createElement("textarea");
+    body.className = "notepad-body";
+    body.placeholder = "Body";
+
+    notepad.append(timestamp, headline, body);
+    windowContent.appendChild(notepad);
 
     closeButton.addEventListener("click", () => {
         appWindow.remove();
@@ -252,7 +271,5 @@ function createWindow(title, content) {
 document.getElementById("desktop").addEventListener("dblclick", (event) => {
     const notepad = event.target.closest('[data-app="notepad"]');
     if(!notepad) return;
-    console.log("you pressed it dummy");
-    createWindow("Notepad", "welcome to LOOP notepad!!");
-
+    createWindow();
     });
