@@ -230,22 +230,36 @@ function createWindow(title, content) {
 
     const closeButton = document.createElement("button");
     closeButton.textContent = "🔴";
+    closeButton.className = "window-close-button";
 
     const windowContent = document.createElement("div");
     windowContent.className = "window-content";
+    windowContent.appendChild(content);
 
+     closeButton.addEventListener("click", () => {
+        appWindow.remove();
+    });
+
+    titleBar.append(titleText, closeButton);
+    appWindow.append(titleBar, windowContent);
+
+    windowLayer.appendChild(appWindow);
+}
+
+function createNotepad() {
     const notepad = document.createElement("div");
     notepad.className = "notepad";
 
     const timestamp = document.createElement("div");
     timestamp.className = "notepad-timestamp";
+
     timestamp.textContent = new Date().toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit"
-});
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    });
 
     const headline = document.createElement("input");
     headline.className = "notepad-headline";
@@ -256,20 +270,197 @@ function createWindow(title, content) {
     body.placeholder = "Body";
 
     notepad.append(timestamp, headline, body);
-    windowContent.appendChild(notepad);
 
-    closeButton.addEventListener("click", () => {
-        appWindow.remove();
+    return notepad;
+}
+
+function createCalculator() {
+    const calculator = document.createElement("div");
+    calculator.className = "calculator";
+
+    const expression = document.createElement("div");
+    expression.className = "calculator-expression";
+    expression.textContent = "";
+
+    const display = document.createElement("div");
+    display.className = "calculator-display";
+    display.textContent = "0";
+
+    let currentValue = "0";
+    let previousValue = null;
+    let currentOperator = null;
+    let shouldResetDisplay = false;
+    let firstNumber = "";
+    let expressionText = "";
+    let displayOperator = "";
+
+   function updateDisplay() {
+    display.textContent = currentValue;
+}
+
+function enterNumber(number) {
+    if (shouldResetDisplay) {
+        currentValue = number;
+        shouldResetDisplay = false;
+    } else {
+        currentValue = currentValue === "0"
+            ? number
+            : currentValue + number;
+    }
+
+    updateDisplay();
+}
+
+function calculate() {
+    const current = parseFloat(currentValue);
+
+    if (previousValue === null || currentOperator === null) return;
+
+    let result;
+
+    switch (currentOperator) {
+        case "+":
+            result = previousValue + current;
+            break;
+
+        case "−":
+            result = previousValue - current;
+            break;
+
+        case "×":
+            result = previousValue * current;
+            break;
+
+        case "÷":
+
+        if (current === 0) {
+            currentValue = "Infinity";
+            previousValue = null;
+            currentOperator = null;
+            shouldResetDisplay = true;
+            expression.textContent = "Its Infinity stupid!";
+            updateDisplay();
+            return;
+        }
+            result = previousValue / current;
+            break;
+    }
+
+    expression.textContent = expressionText + " " + currentValue + " =";
+    currentValue = String(Number(result.toPrecision(10)));
+    previousValue = null;
+    currentOperator = null;
+    displayOperator = "";
+    shouldResetDisplay = true;
+
+    updateDisplay();
+}
+    calculator.append(expression, display);
+
+    const buttons = [
+    "AC", "+/-", "%", "÷",
+    "7", "8", "9", "×",
+    "4", "5", "6", "−",
+    "1", "2", "3", "+",
+    "0", ".", "="
+    ];
+
+    const buttonGrid = document.createElement("div");
+
+    buttonGrid.className = "calculator-buttons";
+
+    buttons.forEach((value) => {
+        const button = document.createElement("button");
+
+        button.className = "calculator-button";
+        if (["÷", "×", "−", "+", "="].includes(value)) {
+        button.classList.add("operator-button");
+    }
+
+        if (["AC", "+/-", "%"].includes(value)) {
+        button.classList.add("utility-button");
+    }
+        if (value === "0") {
+            button.classList.add("zero-button");
+        };
+        button.textContent = value;
+
+        buttonGrid.appendChild(button);
+
+        button.addEventListener("click", () => {
+
+        if (!isNaN(value)) {
+        enterNumber(value);
+        }
+        else if (value === "AC") {
+            currentValue = "0";
+            previousValue = null;
+            currentOperator = null;
+            firstNumber = "";
+            expressionText = "";
+            shouldResetDisplay = false;
+            expression.textContent = "";
+            updateDisplay();
+        }
+
+        else if (value === "+/-") {
+            currentValue = String(parseFloat(currentValue) * -1);
+            
+            updateDisplay();
+        }
+        else if(value === "%") {
+            currentValue = String(parseFloat(currentValue) / 100);
+            updateDisplay();
+        }
+        else if (value === ".") {
+            if(shouldResetDisplay) {
+                currentValue = "0.";
+                shouldResetDisplay = false;
+            } else if (!currentValue.includes(".")) {
+                currentValue += ".";
+            }
+            updateDisplay();
+        }
+
+        else if (["+", "−", "×", "÷"].includes(value)) {
+
+            if (currentOperator && !shouldResetDisplay) {
+                calculate();
+            }
+        previousValue = parseFloat(currentValue);
+        firstNumber = currentValue;
+        expressionText = firstNumber + " " + value;
+        expression.textContent = expressionText;
+        currentOperator = value;
+        shouldResetDisplay = true;
+        }
+
+        else if (value === "=") {
+        calculate();
+        }
+
+        });
     });
 
-    titleBar.append(titleText, closeButton);
-    appWindow.append(titleBar, windowContent);
-
-    windowLayer.appendChild(appWindow);
+    calculator.appendChild(buttonGrid);
+        return calculator;
 }
 
 document.getElementById("desktop").addEventListener("dblclick", (event) => {
-    const notepad = event.target.closest('[data-app="notepad"]');
-    if(!notepad) return;
-    createWindow();
-    });
+    const notepadIcon = event.target.closest('[data-app="notepad"]');
+
+    if (notepadIcon) {
+        const notepadElement = createNotepad();
+        createWindow("Notepad", notepadElement);
+
+        return;
+    } 
+
+    const calculatorIcon = event.target.closest('[data-app="calculator"]');
+
+    if (calculatorIcon) {
+     const calculatorElement = createCalculator();
+     createWindow("Calculator", calculatorElement);
+     return;
+    }
+});
